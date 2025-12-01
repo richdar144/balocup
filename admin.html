@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balotelli Cup – Admin</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles-admin.css" />
+</head>
+<body>
+
+  <!-- HEADER CHAMPIONS -->
+  <header class="topbar">
+    <div class="logo">BALOTELLI CUP</div>
+
+    <div class="top-links">
+      <a href="index.html" class="top-btn">🏠 Home</a>
+      <a href="admin.html" class="top-btn active">⚙️ Admin</a>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>Admin Panel</h2>
+
+    <div id="adminWelcome" style="text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); color: #aaa; font-size: 0.9rem;">
+        Caricamento...
+    </div>
+
+    <a href="#squadre">📋 Squadre</a>
+    <a href="#gironi">🎲 Gironi</a>
+    <a href="#partite">⚽ Partite</a>
+    <a href="#finali">🏆 Finali</a>
+    
+    <button class="btn-home" onclick="location.href='index.html'">
+      ⬅️ Torna alla Home
+    </button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <h1>Pannello Amministratore</h1>
+
+    <section id="squadre">
+  <h2>Gestione Squadre</h2>
+
+  <div class="grid-3">
+    
+    <!-- GIRONE A -->
+    <div class="girone-box">
+      <h3>Girone A</h3>
+      <input id="inputA" placeholder="Aggiungi squadra">
+      <button class="add-btn" onclick="addTeam('A')">Aggiungi</button>
+      <ul id="listaA" class="team-list-admin"></ul>
+    </div>
+
+    <!-- GIRONE B -->
+    <div class="girone-box">
+      <h3>Girone B</h3>
+      <input id="inputB" placeholder="Aggiungi squadra">
+      <button class="add-btn" onclick="addTeam('B')">Aggiungi</button>
+      <ul id="listaB" class="team-list-admin"></ul>
+    </div>
+
+    <!-- GIRONE C -->
+    <div class="girone-box">
+      <h3>Girone C</h3>
+      <input id="inputC" placeholder="Aggiungi squadra">
+      <button class="add-btn" onclick="addTeam('C')">Aggiungi</button>
+      <ul id="listaC" class="team-list-admin"></ul>
+    </div>
+
+  </div>
+</section>
+
+
+    <br><br>
+
+    <!-- SEZIONE GIRONI -->
+    <section id="gironi">
+      <h2>Genera Gironi</h2>
+      <button id="generaGironi" type="button" class="start">Genera</button>
+    </section>
+
+    <br><br>
+
+    <section>
+      <h2>Genera Partite (Andata + Ritorno)</h2>
+      <button id="generaPartite" type="button" class="start">Genera Partite</button>
+    </section>
+
+    <br><br>
+
+    <!-- PARTITE -->
+    <section id="partite">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h2>Partite Live</h2>
+        
+        <select id="filtroFase" style="padding:8px; border-radius:5px; border:1px solid #ccc; font-weight:bold;">
+            <option value="tutte">👁️ Mostra Tutte</option>
+            <option value="gironi" selected>Gironi</option> <option value="quarti">Quarti di Finale</option>
+            <option value="semifinale">Semifinali</option>
+            <option value="finale">Finali</option>
+        </select>
+      </div>
+
+      <div id="listaPartite"></div>
+    </section>
+
+    <br><br>
+   
+
+
+    </section>
+    <section id="autoFinali" style="background: #fff; padding: 20px; border-radius: 12px; border-left: 5px solid #d4af37; margin-bottom: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+      <h2 style="color: #b8860b;">🏆 Generazione Automatica Fasi</h2>
+      <p style="color:#666; font-size:0.9rem; margin-bottom:15px;">Segui l'ordine: prima i Quarti, poi quando sono finiti genera le Semifinali, infine le Finali.</p>
+      
+      <div style="display:flex; flex-direction:column; gap:10px;">
+          
+          <button id="btnGeneraQuarti" style="padding: 15px; background: linear-gradient(to right, #6c757d, #495057); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+            1️⃣ GENERA QUARTI (Dai Gironi)
+          </button>
+
+          <button id="btnGeneraSemifinali" style="padding: 15px; background: linear-gradient(to right, #007bff, #0056b3); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+            2️⃣ GENERA SEMIFINALI (Dai Quarti)
+          </button>
+
+          <button id="btnGeneraFinali" style="padding: 15px; background: linear-gradient(to right, #d4af37, #b8860b); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+            3️⃣ GENERA FINALI (Dalle Semifinali)
+          </button>
+
+      </div>
+    </section>
+    
+
+  <!-- SCRIPT -->
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

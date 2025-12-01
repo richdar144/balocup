@@ -1,0 +1,657 @@
+/* ============================================
+   RESET + FONT
+============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at 20% 20%, #0b0f2b, #03040f);
+  color: #e2e8ff;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ============================================
+   SIDEBAR
+============================================ */
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #0a1a3d, #071124);
+  padding: 30px 25px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar h2 {
+  color: #4ea4ff;
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+.sidebar a {
+  display: block;
+  color: #cbd5ff;
+  text-decoration: none;
+  padding: 12px 18px;
+  margin-bottom: 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  font-size: 17px;
+  transition: 0.25s;
+}
+
+.sidebar a:hover {
+  color: white;
+  background: rgba(78,164,255,0.35);
+  transform: translateX(6px);
+}
+
+/* ============================================
+   TOPBAR
+============================================ */
+.topbar-admin {
+  position: fixed;
+  top: 0;
+  left: 260px;
+  right: 0;
+  height: 75px;
+  background: linear-gradient(90deg, #061a44, #0c2f75);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 35px;
+  z-index: 900;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.topbar-admin .title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #4ea4ff;
+  text-shadow: 0 0 10px rgba(78,164,255,0.5);
+}
+
+.topbar-admin .links {
+  display: flex;
+  gap: 15px;
+}
+
+.topbar-admin a {
+  text-decoration: none;
+  background: rgba(255,255,255,0.12);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: .25s;
+  color: #e1eaff;
+}
+
+.topbar-admin a:hover {
+  background: #4ea4ff;
+  color: #031835;
+  transform: scale(1.05);
+}
+
+/* ============================================
+   MAIN
+============================================ */
+.main {
+  margin-left: 260px;
+  padding: 120px 40px 40px 40px;
+  width: calc(100% - 260px);
+}
+
+.main h1 {
+  font-size: 35px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 12px rgba(78,164,255,0.4);
+  color: #b5d9ff;
+}
+
+/* ============================================
+   CARD PARTITE (GIGANTI STILE TV)
+============================================ */
+.box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  padding: 25px 30px;
+  border-radius: 18px;
+  margin-bottom: 35px;
+  box-shadow: 0 0 25px rgba(78,164,255,0.28);
+}
+
+.box h3 {
+  font-size: 30px;
+  margin-bottom: 15px;
+  color: #eaf2ff;
+  font-weight: 600;
+  text-shadow: 0 0 12px rgba(78,164,255,0.4);
+}
+
+.box p {
+  margin: 12px 0;
+  font-size: 18px;
+}
+
+/* TIMER */
+.timer {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffea00;
+  text-shadow: 0 0 12px #ffea00;
+  margin-bottom: 15px;
+}
+
+/* ============================================
+   INPUT E SELECT
+============================================ */
+input[type="number"], select {
+  background: rgba(3,7,30,0.5);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #eaf2ff;
+  font-size: 17px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+input[type="number"] {
+  width: 80px;
+  text-align: center;
+}
+
+select {
+  width: 240px;
+}
+
+select option {
+  background: #0b173b;
+}
+
+/* ============================================
+   BUTTONS (STILE CHAMPIONS)
+============================================ */
+button {
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-right: 10px;
+  margin-top: 15px;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.start {
+  background: #3dbbff;
+  color: #001a33;
+  box-shadow: 0 0 12px #3dbbff;
+}
+
+.start:hover {
+  transform: scale(1.05);
+}
+
+.end {
+  background: #ff3d3d;
+  color: white;
+  box-shadow: 0 0 12px #ff3d3d;
+}
+
+.end:hover {
+  transform: scale(1.05);
+}
+
+.salva {
+  background: #00d97e;
+  color: #00301a;
+  box-shadow: 0 0 12px #00d97e;
+}
+
+.salva:hover {
+  transform: scale(1.05);
+}
+
+/* ============================================
+   SCROLLBAR
+============================================ */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(78,164,255,0.45);
+  border-radius: 12px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(78,164,255,0.8);
+}
+.btn-home {
+  width: 90%;
+  margin: 20px auto;
+  padding: 12px 0;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  display: block;
+  transition: 0.2s;
+}
+
+.btn-home:hover {
+  background: #005fce;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.girone-box {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.girone-box h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #111;
+}
+
+.girone-box input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.add-btn:hover {
+  background: #005fcc;
+}
+
+.team-list-admin {
+  list-style: none;
+  padding: 0;
+}
+
+.team-list-admin li {
+  background: #f4f4f4;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.remove-btn {
+  background: #ff4d4d;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: #d93636;
+}
+
+/* --- NUOVO STILE CARD PARTITA --- */
+.match-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: transform 0.2s;
+    border-left: 6px solid #ccc; /* Colore default */
+}
+
+.match-card.live { border-left-color: #dc3545; } /* Rosso se live */
+.match-card.finished { border-left-color: #28a745; } /* Verde se finita */
+
+.match-header {
+    background: #f8f9fa;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.match-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.team-name { font-weight: 800; font-size: 1.2rem; text-transform: uppercase; width: 120px; text-align: center; }
+.score-input { width: 60px; height: 50px; font-size: 1.5rem; text-align: center; border: 2px solid #ddd; border-radius: 8px; font-weight: bold; }
+
+.timer-box {
+    text-align: center;
+    background: #222;
+    color: #0f0; /* Verde terminale */
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: inline-block;
+    min-width: 80px;
+}
+
+.control-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.control-col h4 { font-size: 0.9rem; color: #666; margin-bottom: 5px; text-transform: uppercase; }
+
+/* Stile per i menu a tendina e liste */
+.player-select { width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ddd; margin-bottom: 5px; }
+.add-btn-small { background: #007bff; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+.scorer-list { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; }
+.scorer-tag { background: #e2e6ea; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; display: flex; align-items: center; gap: 5px; }
+.scorer-tag span { cursor: pointer; color: red; font-weight: bold; }
+/* ============================================
+   RESPONSIVE MOBILE PRO (App Style)
+============================================ */
+@media (max-width: 768px) {
+    
+    /* 1. Sidebar diventa Menu in Alto */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        background: #0a1a3d;
+        z-index: 100;
+    }
+    
+    .sidebar h2, .sidebar #adminWelcome { display: none; } /* Nascondiamo titolo e welcome per spazio */
+    
+    .sidebar a {
+        font-size: 0.8rem;
+        padding: 8px;
+        margin: 0;
+        background: rgba(255,255,255,0.1);
+        border-radius: 6px;
+    }
+
+    /* 2. Main Content */
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 10px;
+    }
+
+    /* 3. CARD PARTITA "SMART" */
+    .match-card {
+        padding: 15px !important;
+        margin-bottom: 15px !important;
+    }
+
+    /* Header più compatto */
+    .match-header-mobile {
+        display: flex; 
+        justify-content: space-between; 
+        font-size: 0.85rem; 
+        margin-bottom: 15px;
+        color: #888;
+    }
+
+    /* Scoreboard Mobile */
+    .match-scoreboard {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        margin-bottom: 10px !important;
+    }
+
+    .team-box {
+        width: 30% !important;
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 5px !important;
+    }
+
+    .team-box img {
+        width: 45px !important;
+        height: 45px !important;
+        margin: 0 !important;
+    }
+
+    .team-box b {
+        font-size: 0.85rem !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        display: block;
+    }
+
+    /* Input Gol più grandi per le dita */
+    .score-inputs {
+        width: 40% !important;
+        justify-content: center !important;
+        gap: 5px !important;
+    }
+
+    .score-inputs input {
+        width: 45px !important;
+        height: 45px !important;
+        font-size: 1.4rem !important;
+        border-radius: 8px !important;
+    }
+
+    .score-separator { display: none; } /* Rimuoviamo il trattino */
+
+    /* 4. SEZIONE DETTAGLI NASCOSTA (Accordion) */
+    .match-details {
+        display: none; /* Nascosto di default su mobile */
+        margin-top: 15px;
+        border-top: 1px dashed #ddd;
+        padding-top: 15px;
+        animation: slideDown 0.3s ease-out;
+    }
+
+    .match-details.open {
+        display: block;
+    }
+
+    /* Bottone per espandere */
+    .btn-expand {
+        display: block !important;
+        width: 100%;
+        text-align: center;
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        padding: 8px;
+        border-radius: 8px;
+        color: #555;
+        font-size: 0.8rem;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+
+/* Desktop: Nascondi bottone espandi (sempre aperto) */
+/* ============================================
+   STILE MOBILE SEMPLIFICATO (Admin)
+============================================ */
+@media (max-width: 768px) {
+    
+    /* 1. Sidebar diventa Menu in Alto */
+    .sidebar {
+        width: 100%;
+        position: relative;
+        padding: 10px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        background: #0a1a3d;
+        z-index: 100;
+        overflow-x: auto; /* Permette di scorrere se i bottoni sono tanti */
+    }
+    
+    .sidebar h2, .sidebar #adminWelcome { display: none; } /* Via le scritte inutili */
+    
+    .sidebar a, .sidebar button {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        margin: 0 5px;
+        white-space: nowrap;
+    }
+
+    /* 2. Contenuto Principale */
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 10px;
+    }
+
+    /* 3. CARD PARTITA (Design Verticale Pulito) */
+    .match-card {
+        padding: 20px !important;
+        margin-bottom: 20px !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Header (Fase + Timer) */
+    .match-header-mobile {
+        width: 100%;
+        display: flex; 
+        justify-content: space-between;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+    }
+
+    /* Le Squadre */
+    .team-container {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .team-box {
+        width: 45%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .team-box img {
+        width: 60px !important;
+        height: 60px !important;
+        border: 2px solid #eee;
+    }
+
+    .team-box b {
+        font-size: 1rem !important;
+        line-height: 1.2;
+    }
+
+    /* Input Gol (Grandi e centrali) */
+    .score-input-mobile {
+        width: 60px !important;
+        height: 50px !important;
+        font-size: 1.5rem !important;
+        text-align: center !important;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        margin-top: 5px;
+    }
+
+    /* Sezione Dettagli (Marcatori, Rigori) */
+    .details-box {
+        width: 100%;
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+        text-align: left;
+    }
+
+    .details-box h5 { margin: 0 0 10px 0; color: #666; font-size: 0.8rem; text-transform: uppercase; }
+    
+    .btn-save-mobile {
+        width: 100%;
+        padding: 15px;
+        font-size: 1.1rem;
+        margin-top: 15px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+}

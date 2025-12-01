@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Fase Finale – Balotelli Cup</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="snow-bg"></div>
+<header>
+    <div class="header-logo">🔥 Fase Finale</div>
+    <a href="index.html" class="btn-back">⬅ Home</a>
+</header>
+
+<main class="container">
+    <div class="grid-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+        <div class="box">
+            <h2>Quarti di Finale</h2>
+            <div id="qList"></div>
+        </div>
+        <div class="box" style="border-color: rgba(212, 175, 55, 0.3);">
+            <h2>Semifinali</h2>
+            <div id="sList"></div>
+        </div>
+        <div class="box" style="border-color: #d4af37; background: rgba(20,20,20,0.8);">
+            <h2 style="color:#FFD700; text-shadow:0 0 10px gold;">🏆 FINALI</h2>
+            <h3 style="text-align:center; margin-top:10px; font-size:0.9rem; color:#aaa; text-transform:uppercase;">1° e 2° Posto</h3>
+            <div id="f12"></div>
+            <h3 style="text-align:center; margin-top:30px; font-size:0.9rem; color:#aaa; text-transform:uppercase;">3° e 4° Posto</h3>
+            <div id="f34"></div>
+        </div>
+    </div>
+</main>
+
+<script type="module">
+import { db } from "./firebase.js";
+import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const nomiFileSpeciali = {
+    "SSC Bari": "sscbari.jpg",
+        "Red Devils": "reddevils.jpg",
+        "Kean Fc": "keanfc.jpg",
+        "Virtus Murat": "virtus-murat.jpg",
+        "O' PSG": "o'psg.jpg",      
+        "Totòriino": "totòriino.jpg", 
+        "Scarpelli Fc": "scarpellifc.jpg",
+        "Celestian Wolves": "celestianwolves.jpg",
+        "Off Limits ": "offlimits.jpg"
+};
+
+function getLogo(nome) {
+    const file = nomiFileSpeciali[nome] || `${nome}.jpg`;
+    return `loghi/${file}`;
+}
+
+function renderMatch(p, isGold = false) {
+    const logoCasa = getLogo(p.squadraCasa);
+    const logoTras = getLogo(p.squadraTrasferta);
+    
+    let score = "VS";
+    let colorScore = "color:#888; background:#eee; padding:5px 10px; border-radius:5px;";
+    let rigoriText = "";
+
+    if (p.stato === 'in_corso') {
+        score = `${p.golCasa} - ${p.golTrasferta}`;
+        colorScore = "color:#fff; background:#dc3545; padding:5px 10px; border-radius:5px; animation:pulse 1s infinite;";
+    } else if (p.stato === 'conclusa') {
+        score = `${p.golCasa} - ${p.golTrasferta}`;
+        colorScore = "color:#fff; background:#28a745; padding:5px 10px; border-radius:5px;";
+        
+        // MOSTRA RIGORI SE CI SONO
+        if (p.golCasa === p.golTrasferta && (p.rigoriCasa || p.rigoriTrasferta)) {
+            rigoriText = `<div style="font-size:0.75rem; color:#ccc; margin-top:5px;">(${p.rigoriCasa}-${p.rigoriTrasferta} d.c.r.)</div>`;
+        }
+    }
+
+    const border = isGold ? "border: 2px solid #FFD700; background: linear-gradient(to bottom, #222, #333);" : "border-bottom: 1px solid rgba(255,255,255,0.1);";
+
+    return `
+    <div style="padding: 15px; margin-bottom: 10px; border-radius: 8px; background: rgba(255,255,255,0.05); ${border} display:flex; align-items:center; justify-content:space-between;">
+        <div style="text-align:center; width: 35%;">
+            <img src="${logoCasa}" style="width:45px; height:45px; border-radius:50%; margin:0 auto; display:block; border:2px solid #fff; object-fit:cover;" onerror="this.style.display='none'">
+            <div style="font-size:0.8rem; font-weight:bold; margin-top:5px; color:#fff;">${p.squadraCasa}</div>
+        </div>
+        <div style="text-align:center;">
+            <div style="font-size:1.1rem; font-weight:900; ${colorScore}">${score}</div>
+            ${rigoriText}
+        </div>
+        <div style="text-align:center; width: 35%;">
+            <img src="${logoTras}" style="width:45px; height:45px; border-radius:50%; margin:0 auto; display:block; border:2px solid #fff; object-fit:cover;" onerror="this.style.display='none'">
+            <div style="font-size:0.8rem; font-weight:bold; margin-top:5px; color:#fff;">${p.squadraTrasferta}</div>
+        </div>
+    </div>
+    `;
+}
+
+onSnapshot(collection(db, "partite"), (snap) => {
+    const qBox = document.getElementById("qList");
+    const sBox = document.getElementById("sList");
+    const f12Box = document.getElementById("f12");
+    const f34Box = document.getElementById("f34");
+
+    qBox.innerHTML = ""; sBox.innerHTML = ""; f12Box.innerHTML = ""; f34Box.innerHTML = "";
+    let hasQuarti = false, hasSemi = false, hasFinali = false;
+
+    snap.forEach(doc => {
+        const p = doc.data();
+        if (!p.fase || p.fase === 'gironi') return;
+        if (p.fase === 'quarti') { qBox.innerHTML += renderMatch(p); hasQuarti = true; }
+        if (p.fase === 'semifinale') { sBox.innerHTML += renderMatch(p); hasSemi = true; }
+        if (p.fase === 'finale') { f12Box.innerHTML += renderMatch(p, true); hasFinali = true; }
+        if (p.fase === 'finale_34') { f34Box.innerHTML += renderMatch(p); hasFinali = true; }
+    });
+
+    if(!hasQuarti) qBox.innerHTML = "<p style='text-align:center; opacity:0.5;'>In attesa...</p>";
+    if(!hasSemi) sBox.innerHTML = "<p style='text-align:center; opacity:0.5;'>In attesa...</p>";
+    if(!hasFinali) { f12Box.innerHTML = "<p style='text-align:center; opacity:0.5;'>In attesa...</p>"; f34Box.innerHTML = "<p style='text-align:center; opacity:0.5;'>In attesa...</p>"; }
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Statistiche Squadre</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="snow-bg"></div>
+<header>
+    <div class="header-logo">📊 Statistiche & Ranking</div>
+    <a href="index.html" class="btn-back">⬅ Home</a>
+</header>
+
+<main class="container">
+    <div class="box">
+        <h2>Ranking Generale</h2>
+        
+        <div style="overflow-x: auto;">
+            <table style="width:100%; min-width: 600px;">
+                <thead>
+                    <tr style="font-size:0.9rem;">
+                        <th style="width: 50px; text-align:center;">Pos</th>
+                        <th style="text-align:left;">Squadra</th>
+                        <th style="text-align:center;">PT</th>
+                        <th style="text-align:center;">V</th>
+                        <th style="text-align:center;">P</th>
+                        <th style="text-align:center;">S</th>
+                        <th style="text-align:center;">GF</th>
+                        <th style="text-align:center;">GS</th>
+                        <th style="text-align:center;">DR</th>
+                    </tr>
+                </thead>
+                <tbody id="statsBody">
+                    <tr><td colspan="9" style="text-align:center; padding:20px;">Caricamento classifica...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<script type="module">
+import { db } from "./firebase.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+async function load() {
+  const sq = {};
+  
+  // --- NOMI FILE LOGHI (Eccezioni) ---
+  const nomiFileSpeciali = {
+         "SSC Bari": "sscbari.jpg",
+        "Red Devils": "reddevils.jpg",
+        "Kean Fc": "keanfc.jpg",
+        "Virtus Murat": "virtus-murat.jpg",
+        "O' PSG": "o'psg.jpg",      
+        "Totòriino": "totòriino.jpg", 
+        "Scarpelli Fc": "scarpellifc.jpg",
+        "Celestian Wolves": "celestianwolves.jpg",
+        "Off Limits ": "offlimits.jpg"
+  };
+
+  try {
+      // 1. Inizializza squadre
+      const squadSnap = await getDocs(collection(db, "squadre"));
+      
+      if (squadSnap.empty) {
+         document.getElementById("statsBody").innerHTML = "<tr><td colspan='9' style='text-align:center;'>Nessuna squadra trovata.</td></tr>";
+         return;
+      }
+
+      squadSnap.forEach(s => {
+        const dati = s.data();
+        // USIAMO IL NOME COME CHIAVE (Non l'ID) perché nelle partite c'è scritto il nome
+        sq[dati.nome] = { 
+            nome: dati.nome, 
+            gf:0, gs:0, vinte:0, perse:0, pari:0, punti:0 
+        };
+      });
+
+      // 2. Calcola statistiche dalle partite concluse
+      const partSnap = await getDocs(collection(db, "partite"));
+      
+      partSnap.forEach(p => {
+        const d = p.data();
+        
+        // Se la partita non è finita o le squadre non esistono nel db, salta
+        if (d.stato !== "conclusa") return;
+        if (!sq[d.squadraCasa] || !sq[d.squadraTrasferta]) return;
+
+        // Aggiorniamo Gol (convertiamo in numeri per sicurezza)
+        const gCasa = parseInt(d.golCasa || 0);
+        const gTras = parseInt(d.golTrasferta || 0);
+
+        sq[d.squadraCasa].gf += gCasa;
+        sq[d.squadraCasa].gs += gTras;
+        sq[d.squadraTrasferta].gf += gTras;
+        sq[d.squadraTrasferta].gs += gCasa;
+
+        // Punti
+        if (gCasa > gTras) {
+            sq[d.squadraCasa].vinte++;
+            sq[d.squadraCasa].punti += 3;
+            sq[d.squadraTrasferta].perse++;
+        } else if (gCasa < gTras) {
+            sq[d.squadraTrasferta].vinte++;
+            sq[d.squadraTrasferta].punti += 3;
+            sq[d.squadraCasa].perse++;
+        } else {
+            sq[d.squadraCasa].pari++;
+            sq[d.squadraCasa].punti += 1;
+            sq[d.squadraTrasferta].pari++;
+            sq[d.squadraTrasferta].punti += 1;
+        }
+      });
+
+      // 3. Converti e Ordina
+      let classifica = Object.values(sq);
+
+      // Ordina per: Punti > Differenza Reti > Gol Fatti
+      classifica.sort((a, b) => {
+          const drA = a.gf - a.gs;
+          const drB = b.gf - b.gs;
+          if (b.punti !== a.punti) return b.punti - a.punti;
+          if (drB !== drA) return drB - drA;
+          return b.gf - a.gf;
+      });
+
+      // 4. Render
+      const tbody = document.getElementById("statsBody");
+      tbody.innerHTML = ""; // Pulisce "Caricamento..."
+
+      classifica.forEach((s, index) => {
+        const nomeFile = nomiFileSpeciali[s.nome] || `${s.nome}.jpg`;
+        const percorsoLogo = `loghi/${nomeFile}`;
+        
+        const dr = s.gf - s.gs;
+        const segnoDr = dr > 0 ? "+" : "";
+
+        // Posizione (1, 2, 3...)
+        const numeroPosizione = index + 1;
+
+        // Colori Posizione
+        let colorePos = "#fff"; 
+        if (index === 0) colorePos = "#FFD700";      
+        else if (index === 1) colorePos = "#C0C0C0"; 
+        else if (index === 2) colorePos = "#CD7F32"; 
+
+        tbody.innerHTML += `
+          <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <td style="text-align:center; font-weight:bold; font-size:1.2rem; color:${colorePos};">
+                ${numeroPosizione}
+            </td>
+
+            <td style="display:flex; align-items:center; gap:10px; font-weight:bold; text-align:left;">
+                <img src="${percorsoLogo}" class="team-logo-sm" onerror="this.style.display='none'" alt="${s.nome}">
+                ${s.nome}
+            </td>
+
+            <td style="text-align:center; font-weight:900; color:#FFD700; font-size:1.1rem;">${s.punti}</td>
+            <td style="text-align:center; color:#28a745;">${s.vinte}</td>
+            <td style="text-align:center; color:#aaa;">${s.pari}</td>
+            <td style="text-align:center; color:#dc3545;">${s.perse}</td>
+            <td style="text-align:center; opacity:0.8;">${s.gf}</td>
+            <td style="text-align:center; opacity:0.8;">${s.gs}</td>
+            <td style="text-align:center; font-size:0.9rem;">${segnoDr}${dr}</td>
+          </tr>
+        `;
+      });
+
+  } catch (error) {
+      console.error("Errore statistiche:", error);
+      document.getElementById("statsBody").innerHTML = "<tr><td colspan='9' style='text-align:center; color:red;'>Errore caricamento dati.</td></tr>";
+  }
+}
+
+load();
+
+</script>
+
+</body>
+</html>

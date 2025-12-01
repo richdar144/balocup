@@ -1,0 +1,635 @@
+/* =========================================
+   1. RESET & SETUP
+========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    -webkit-tap-highlight-color: transparent; /* Rimuove il flash blu al tocco su Android/iOS */
+}
+
+body {
+    background: radial-gradient(circle at 50% 0%, #1a2a4a, #000000);
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden; /* Evita lo scroll orizzontale indesiderato */
+    padding-bottom: 80px; /* Spazio extra per il bottone mappa */
+}
+
+a { text-decoration: none; color: inherit; transition: 0.2s; }
+ul { list-style: none; }
+img { display: block; }
+
+/* =========================================
+   2. EFFETTO NEVE (BACKGROUND)
+========================================= */
+.snow-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    background-image: 
+        radial-gradient(3px 3px at 100px 50px, #fff , transparent), 
+        radial-gradient(4px 4px at 200px 150px, #fff, transparent), 
+        radial-gradient(2px 2px at 300px 250px, #fff, transparent);
+    background-size: 550px 550px;
+    animation: snow 10s linear infinite; /* Rallentato per non disturbare */
+    opacity: 0.2;
+}
+
+@keyframes snow {
+    0% { background-position: 0 0, 0 0, 0 0; }
+    100% { background-position: 550px 550px, 400px 400px, 300px 300px; }
+}
+
+/* =========================================
+   3. HEADER & NAVIGAZIONE
+========================================= */
+header {
+    background: rgba(10, 20, 40, 0.85); /* Più scuro e leggibile */
+    backdrop-filter: blur(12px);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.header-logo {
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: #d4af37; /* Oro */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.btn-back {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-back:active {
+    background: #d4af37;
+    color: #000;
+    transform: scale(0.95);
+}
+
+/* Header Home specifica */
+.topbar-home {
+    padding: 20px;
+}
+.admin-btn {
+    font-size: 0.8rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #aaa;
+}
+
+/* =========================================
+   4. HOME MENU (INDEX)
+========================================= */
+.hero-title {
+    /* 1. Definisci lo sfondo (sfumatura o immagine) */
+    background: -webkit-linear-gradient(#fff, #999); 
+    background: linear-gradient(to bottom, #fff, #999); /* Aggiungi versione standard */
+
+    /* 2. Taglia lo sfondo sulla forma del testo */
+    -webkit-background-clip: text; /* Per Safari/Chrome */
+    background-clip: text;         /* Proprietà standard futura */
+
+    /* 3. Rendi il testo trasparente per far vedere lo sfondo sotto */
+    -webkit-text-fill-color: transparent;
+    color: transparent; /* Fallback */
+}
+.hero-subtitle {
+    text-align: center; color: #d4af37;
+    font-size: 1rem; margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.9;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+.menu-card {
+    display: flex; flex-direction: row; /* Icona a sinistra, testo a destra */
+    align-items: center; 
+    background: rgba(30, 40, 60, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-card:active {
+    transform: scale(0.98);
+    background: rgba(40, 50, 80, 0.8);
+}
+
+.card-icon { font-size: 2rem; margin-right: 20px; }
+.card-title { font-weight: 700; font-size: 1.1rem; color: #fff; }
+
+/* Freccia decorativa a destra */
+.menu-card::after {
+    content: '›';
+    position: absolute;
+    right: 20px;
+    font-size: 1.5rem;
+    color: rgba(255,255,255,0.2);
+    font-weight: 300;
+}
+
+/* =========================================
+   5. CONTENITORI GENERALI
+========================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+.box {
+    background: #151b29; /* Sfondo scuro elegante */
+    border: 1px solid #333;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    overflow: hidden; /* Importante per i bordi arrotondati */
+}
+
+.box h2 {
+    text-align: center;
+    color: #d4af37;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+/* =========================================
+   6. TABELLE RESPONSIVE (Scrolling Orizzontale)
+========================================= */
+/* Wrapper per lo scroll */
+.box > div[style*="overflow-x"] {
+    -webkit-overflow-scrolling: touch; /* Scroll fluido su iOS */
+    padding-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Forza lo scroll se lo schermo è piccolo */
+}
+
+th {
+    padding: 12px 8px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #888;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #333;
+    font-weight: 600;
+}
+
+td {
+    padding: 14px 8px;
+    border-bottom: 1px solid #222;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+/* Evidenziare righe */
+tr:last-child td { border-bottom: none; }
+
+/* LOGO PICCOLO */
+.team-logo-sm {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #fff;
+    flex-shrink: 0;
+}
+
+/* Punti dorati */
+.points-gold {
+    color: #FFD700 !important; /* Forza il colore oro */
+    font-weight: 900;
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+
+/* =========================================
+   7. GIRONI & PARTITE
+========================================= */
+.girone-card {
+    background: #fff; /* Carta bianca per contrasto */
+    color: #222;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    margin-bottom: 30px;
+    border-top: 6px solid #d4af37; /* Bordo oro in alto */
+}
+
+.girone-card h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #b8860b;
+    text-transform: uppercase;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 15px;
+}
+
+/* Lista Squadre Girone */
+.team-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.team-list li {
+    display: flex;
+    align-items: center; 
+    gap: 20px;
+    padding: 12px 15px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border-left: 6px solid #007bff; /* Striscia colorata */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.team-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    background: #fff;
+}
+
+.team-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #333;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   8. LAYOUT GRIGLIE (Desktop vs Mobile)
+========================================= */
+/* Default Desktop: Piramide */
+.grid-pyramid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.grid-pyramid > :nth-child(3) {
+    grid-column: 1 / -1;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* =========================================
+   FIX TABELLA CLASSIFICA (Nomi Lunghi)
+========================================= */
+
+/* Regole base per la tabella */
+table {
+    table-layout: fixed; /* Fondamentale: rispetta le larghezze fisse */
+    width: 100%;
+}
+
+/* Colonna Nome Squadra (La prima) */
+table td:first-child {
+    width: 40%; /* Gli diamo il 40% dello spazio totale */
+    white-space: nowrap; /* Niente a capo */
+    overflow: hidden;    /* Nascondi l'eccesso */
+    text-overflow: ellipsis; /* Metti i puntini "..." */
+    font-size: 0.85rem;  /* Testo un po' più piccolo */
+}
+
+/* Colonna Punti (La seconda, classe .points-gold) */
+.points-gold {
+    width: 15%; /* Spazio garantito per i punti */
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* Le altre colonne (G, V, N, P, DR) */
+table td:not(:first-child):not(.points-gold) {
+    width: auto; /* Si adattano allo spazio rimanente */
+    font-size: 0.8rem;
+    padding: 8px 2px; /* Meno padding laterale */
+    text-align: center;
+}
+
+/* MEDIA QUERY SPECIFICA PER MOBILE (Sotto 600px) */
+@media (max-width: 600px) {
+    
+    /* Riduciamo drasticamente il logo */
+    .team-logo-sm {
+        width: 20px; 
+        height: 20px;
+        margin-right: 4px;
+    }
+
+    /* Riduciamo il font della prima colonna */
+    table td:first-child {
+        font-size: 0.8rem;
+        max-width: 100px; /* Forza massima larghezza */
+    }
+
+    /* Nascondiamo alcune colonne meno importanti se proprio non ci stanno?
+       No, proviamo prima a stringere tutto. */
+    
+    th, td {
+        padding: 8px 1px; /* Quasi zero padding laterale */
+    }
+}
+
+/* =========================================
+   10. BOTTONE MAPPA (FLUTTUANTE)
+========================================= */
+.btn-map-float {
+    position: fixed !important;
+    bottom: 25px !important;
+    right: 25px !important;
+    left: auto !important;
+    width: 55px;
+    height: 55px;
+    background: #d4af37;
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+    z-index: 10000;
+    border: 2px solid #fff;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.btn-map-float:active {
+    transform: scale(0.9);
+}
+
+/* =========================================
+   11. CARD PARTITE "CLEAN STYLE" (Bianco)
+========================================= */
+
+/* Titoli Sezioni */
+.section-title {
+    color: #fff; /* Bianco sul blu di sfondo */
+    font-size: 1rem;
+    margin: 25px 0 10px 0;
+    padding-left: 10px;
+    border-left: 4px solid #d4af37;
+    text-transform: uppercase;
+    font-weight: 800;
+    opacity: 0.9;
+}
+
+/* Griglia verticale */
+.match-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* LA SCHEDA (Bianca e Pulita) */
+.live-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 15px 10px; /* Meno padding ai lati per mobile */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    color: #333;
+}
+
+/* Se è LIVE: Bordo rosso pulsante */
+.live-card.is-live {
+    border: 2px solid #dc3545;
+    box-shadow: 0 0 15px rgba(220, 53, 69, 0.4);
+}
+
+/* Header: Tempo e Fase */
+.lc-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-weight: 700;
+    position: relative;
+}
+
+/* Badge LIVE */
+.badge-live {
+    background: #dc3545;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    margin-right: 5px;
+    animation: blink 1.5s infinite;
+}
+
+/* Corpo: Squadra - Risultato - Squadra */
+.lc-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Singola Squadra */
+.lc-team {
+    flex: 1; /* Prende tutto lo spazio disponibile */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+}
+
+.lc-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #eee; /* Bordino sottile */
+}
+
+.lc-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.1;
+    max-width: 100px; /* Evita che nomi lunghi rompano tutto */
+    word-wrap: break-word;
+}
+
+/* Punteggio Centrale */
+.lc-score {
+    flex: 0 0 auto; /* Non si restringe */
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #1a2a4a; /* Blu scuro */
+    background: #f4f4f4;
+    padding: 5px 15px;
+    border-radius: 8px;
+    margin: 0 5px;
+    min-width: 80px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.lc-vs {
+    font-size: 1rem;
+    color: #ccc;
+    font-weight: 500;
+}
+
+/* Footer: Marcatori */
+.lc-footer {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px dashed #eee;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.lc-rigori {
+    color: #d4af37;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+@keyframes blink { 50% { opacity: 0.7; } }
+/* =========================================
+   CLASSIFICA FLEXBOX (Mobile Proof)
+========================================= */
+
+/* Intestazione piccola (Squadra - PT) */
+.row-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    color: #666;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* La singola riga della classifica */
+.rank-row {
+    display: flex; /* Attiva Flexbox */
+    align-items: center; /* Allinea verticalmente */
+    justify-content: space-between; /* Spinge i lati agli estremi */
+    padding: 12px 5px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* PARTE SINISTRA (Posizione + Logo + Nome) */
+.rank-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    /* QUESTO È IL TRUCCO: */
+    flex: 1;       /* Prendi tutto lo spazio disponibile */
+    min-width: 0;  /* Permetti di restringerti se serve */
+    margin-right: 10px; /* Staccati un po' dai punti */
+}
+
+.r-pos {
+    font-size: 0.9rem;
+    color: #888;
+    width: 20px; 
+    text-align: center;
+    flex-shrink: 0; /* Non rimpicciolirti mai */
+}
+
+.r-logo {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.1);
+    flex-shrink: 0; /* Non rimpicciolirti mai */
+}
+
+/* Il Nome che deve tagliarsi */
+.r-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    
+    /* Regole per i puntini (...) */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* PARTE DESTRA (Punti) */
+.rank-right {
+    flex-shrink: 0; /* Non rimpicciolirti MAI, i punti sono sacri */
+    text-align: right;
+    width: 40px; /* Larghezza fissa sicura */
+}
+
+.r-pts {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #FFD700; /* Oro */
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}

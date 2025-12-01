@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Classifica Marcatori</title>
+  <link rel="stylesheet" href="styles.css">ù
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="snow-bg"></div>
+<header>
+    <div class="header-logo">👟 Marcatori</div>
+    <a href="index.html" class="btn-back">⬅ Home</a>
+</header>
+
+<main class="container">
+    <div class="box" style="max-width: 800px; margin: 0 auto;">
+        <h2>⚽ Top Scorers</h2>
+        <div id="listaMarcatori" style="margin-top: 20px;">
+            <p style="text-align:center; color:#aaa;">Caricamento...</p>
+        </div>
+    </div>
+</main>
+
+<script type="module">
+import { db } from "./firebase.js";
+import { collection, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const lista = document.getElementById("listaMarcatori");
+
+// Carica nomi squadre per associare Giocatore -> Squadra
+async function loadSquadre() {
+  const snap = await getDocs(collection(db, "squadre"));
+  const output = {};
+  snap.forEach(docu => {
+    const d = docu.data();
+    d.giocatori.forEach(g => output[g] = d.nome);
+  });
+  return output;
+}
+
+onSnapshot(collection(db, "partite"), async snap => {
+  const squadreGiocatori = await loadSquadre();
+  const gol = {};
+
+  snap.forEach(p => {
+    const d = p.data();
+    // Conta gol casa
+    if(d.marcatoriCasa) d.marcatoriCasa.forEach(m => {
+        if (!gol[m]) gol[m] = 0;
+        gol[m]++;
+    });
+    // Conta gol trasferta
+    if(d.marcatoriTrasferta) d.marcatoriTrasferta.forEach(m => {
+        if (!gol[m]) gol[m] = 0;
+        gol[m]++;
+    });
+  });
+
+  // Ordina
+  const ordinati = Object.entries(gol).sort((a, b) => b[1] - a[1]);
+
+  lista.innerHTML = "";
+  if (ordinati.length === 0) {
+    lista.innerHTML = "<p style='text-align:center'>Nessun gol segnato per ora.</p>";
+    return;
+  }
+
+  // Genera HTML con le nuove classi CSS
+  ordinati.forEach(([gioc, g], index) => {
+    const squadra = squadreGiocatori[gioc] || "Svincolato";
+    const rankClass = index === 0 ? "scorer-rank first" : "scorer-rank"; // Oro per il primo
+    
+    const html = `
+      <div class="scorer-item">
+          <div style="display:flex; align-items:center;">
+              <div class="${rankClass}">${index + 1}</div>
+              <div>
+                  <div class="scorer-name">${gioc}</div>
+                  <div class="scorer-team">${squadra}</div>
+              </div>
+          </div>
+          <div class="scorer-goals">${g}</div>
+      </div>
+    `;
+    lista.innerHTML += html;
+  });
+});
+
+</script>
+
+</body>
+</html>
